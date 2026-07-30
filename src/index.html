@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div id="app">
+    <div id="setup-screen" class="hidden">
+      <div class="setup-box">
+        <div class="hamster-emoji">🐹</div>
+        <h2>Welcome to HamsterRoger!</h2>
+        <p>Drag to prioritize providers. Enter at least one API key.</p>
+
+        <div id="setup-provider-list" class="provider-priority-list"></div>
+
+        <button id="save-key-btn">Save & Start</button>
+      </div>
+    </div>
+
+    <div id="main-ui">
+      <div id="settings-panel" class="hidden">
+        <div class="settings-box">
+          <h3>Settings</h3>
+          <p>Drag to reorder provider priority.</p>
+          <div id="settings-provider-list" class="provider-priority-list"></div>
+          <button id="save-settings-btn">Save</button>
+          <button id="close-settings-btn">Cancel</button>
+        </div>
+      </div>
+
+      <div id="speech-bubble" class="hidden">
+        <div id="speech-content"></div>
+        <div class="bubble-tail"></div>
+      </div>
+
+      <div id="hamster-container">
+        <div id="waiting-dots" class="hidden">...</div>
+        <div id="hamster">
+          <svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="100" rx="38" ry="25" fill="#d4a574"/>
+            <ellipse cx="60" cy="104" rx="24" ry="15" fill="#f0d5b8"/>
+            <circle cx="60" cy="55" r="28" fill="#d4a574"/>
+            <ellipse cx="38" cy="28" rx="10" ry="8" fill="#d4a574"/>
+            <ellipse cx="38" cy="28" rx="6" ry="5" fill="#f0b8b8"/>
+            <ellipse cx="82" cy="28" rx="10" ry="8" fill="#d4a574"/>
+            <ellipse cx="82" cy="28" rx="6" ry="5" fill="#f0b8b8"/>
+            <circle cx="49" cy="50" r="5.5" fill="#333"/>
+            <circle cx="47" cy="48" r="2" fill="white"/>
+            <circle cx="71" cy="50" r="5.5" fill="#333"/>
+            <circle cx="69" cy="48" r="2" fill="white"/>
+            <ellipse cx="60" cy="60" rx="3.5" ry="2.5" fill="#f08080"/>
+            <path d="M48 58 Q44 60 40 58" stroke="#ccc" stroke-width="1" fill="none"/>
+            <path d="M48 60 Q44 63 40 62" stroke="#ccc" stroke-width="1" fill="none"/>
+            <path d="M72 58 Q76 60 80 58" stroke="#ccc" stroke-width="1" fill="none"/>
+            <path d="M72 60 Q76 63 80 62" stroke="#ccc" stroke-width="1" fill="none"/>
+            <circle cx="43" cy="58" r="4" fill="#f0b8b8" opacity="0.4"/>
+            <circle cx="77" cy="58" r="4" fill="#f0b8b8" opacity="0.4"/>
+            <ellipse cx="28" cy="90" rx="6" ry="4" fill="#d4a574" transform="rotate(-15, 28, 90)"/>
+            <ellipse cx="92" cy="90" rx="6" ry="4" fill="#d4a574" transform="rotate(15, 92, 90)"/>
+            <ellipse cx="42" cy="122" rx="8" ry="4" fill="#d4a574"/>
+            <ellipse cx="78" cy="122" rx="8" ry="4" fill="#d4a574"/>
+          </svg>
+        </div>
+      </div>
+
+      <div id="input-area" class="hidden">
+        <input type="text" id="prompt-input" placeholder="Ask me about your screen..." />
+        <button id="send-btn">Send</button>
+      </div>
+    </div>
+  </div>
+  <script src="../dist/renderer.js"></script>
+</body>
+</html>
